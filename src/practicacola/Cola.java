@@ -8,96 +8,76 @@ package practicacola;
  *
  * @author Emi
  */
-public class Cola<T> {
-
-    private Nodo<T> frente;
-    private Nodo<T> finalCola;
+public class Cola {
     private int tamanio;
+    private Nodo frente, fin;
 
-    // Constructor de la cola
-    public Cola() {
-        this.frente = null;
-        this.finalCola = null;
-        this.tamanio = 0;
-    }
-
-    // Inserta un dato al final de la cola
-    public void encolar(T dato) {
-
-        Nodo<T> nuevo = new Nodo<T>(dato);
-
-        // Verifica si la cola esta vacia
-        if (estaVacia()) {
-            frente = nuevo;
-        } else {
-            finalCola.setSiguiente(nuevo);
-        }
-
-        // Actualiza el ultimo nodo
-        finalCola = nuevo;
-
-        tamanio++;
-    }
-
-    // Elimina el primer dato de la cola
-    public T desencolar() {
-
-        if (estaVacia()) {
-            throw new IllegalStateException("La cola está vacía");
-        }
-
-        // Guarda el dato que se va a eliminar
-        T dato = frente.getDato();
-
-        // Mueve el frente al siguiente nodo
-        frente = frente.getSiguiente();
-
-        // Verifica si la cola quedo vacia
-        if (frente == null) {
-            finalCola = null;
-        }
-
-        tamanio--;
-
-        return dato;
-    }
-
-    // Obtiene el primer dato sin eliminarlo
-    public T consultarFrente() {
-
-        if (estaVacia()) {
-            throw new IllegalStateException("La cola está vacía");
-        }
-
-        return frente.getDato();
+    public Cola(){
+        tamanio=0;
+        frente=null;
+        fin=null;
     }
 
     // Verifica si la cola esta vacia
-    public boolean estaVacia() {
+    public boolean estaVacia(){
         return frente == null;
     }
 
     // Obtiene la cantidad de elementos de la cola
-    public int getTamanio() {
+    public int getTamanio(){
         return tamanio;
     }
 
     // Muestra los elementos de la cola
-    public void mostrarCola() {
+    public String toString(){
+        String res="";
+        Nodo aux=frente;
+        while(aux!=null){
+            res+="["+aux.getDato()+"]->";
+            aux=aux.getSiguiente();
+        }
+        res+="null";
+        return res;
+    }
 
-        if (estaVacia()) {
-            System.out.println("La cola está vacía");
-            return;
+    // Inserta un dato al final de la cola
+    public void encolar(int valor){
+        Nodo nuevo = new Nodo(valor);
+        if(estaVacia()){
+            frente=nuevo;
+            fin=nuevo;
+        }else{
+            fin.setSiguiente(nuevo);
+            fin=nuevo;
+        }
+        tamanio++;
+    }
+
+    // Elimina el primer dato de la cola
+    public int desencolar(){
+        if(estaVacia()){
+            throw new IllegalStateException("No se puede eliminar con la cola vacia");
         }
 
-        Nodo<T> aux = frente;
+        int dato=frente.getDato();
 
-        // Recorre todos los nodos de la cola
-        while (aux != null) {
-            System.out.print(aux.getDato() + " -> ");
-            aux = aux.getSiguiente();
+        // Verifica si solo queda un elemento
+        if(tamanio==1){
+            frente=null;
+            fin=null;
+        }else{
+            frente=frente.getSiguiente();
         }
 
-        System.out.println("null");
+        tamanio--;
+        return dato;
+    }
+
+    // Obtiene el primer dato sin eliminarlo
+    public int consultarFrente(){
+        if(estaVacia()){
+            throw new IllegalStateException("La cola esta vacia");
+        }
+        return frente.getDato();
     }
 }

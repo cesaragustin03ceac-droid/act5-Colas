@@ -8,34 +8,32 @@ package practicacola;
  *
  * @author Emi
  */
-public class Nodo<T> {
+public class Nodo {
+    private int dato;
+    private Nodo siguiente;
 
-    private T dato;
-    private Nodo<T> siguiente;
-
-    // Constructor del nodo
-    public Nodo(T dato) {
-        this.dato = dato;
-        this.siguiente = null;
+    public Nodo(int x){
+        dato=x;
+        siguiente=null;
     }
 
     // Obtiene el dato del nodo
-    public T getDato() {
+    public int getDato(){
         return dato;
     }
 
     // Modifica el dato del nodo
-    public void setDato(T dato) {
-        this.dato = dato;
+    public void setDato(int dato){
+        this.dato=dato;
     }
 
     // Obtiene el siguiente nodo
-    public Nodo<T> getSiguiente() {
+    public Nodo getSiguiente(){
         return siguiente;
     }
 
-    // Modifica la referencia al siguiente nodo
-    public void setSiguiente(Nodo<T> siguiente) {
-        this.siguiente = siguiente;
+    // Modifica el siguiente nodo
+    public void setSiguiente(Nodo siguiente){
+        this.siguiente=siguiente;
     }
 }
