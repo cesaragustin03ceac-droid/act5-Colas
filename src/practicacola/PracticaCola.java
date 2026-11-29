@@ -18,7 +18,6 @@ public class PracticaCola {
         int opcion;
         int dato;
 
-        // Repite el menu hasta seleccionar salir
         do{
 
             System.out.println("\n       COLA FIFO");
@@ -28,7 +27,6 @@ public class PracticaCola {
             System.out.println("4. Mostrar cola");
             System.out.println("5. Verificar si esta vacia");
             System.out.println("6. Obtener tamanio");
-            System.out.println("7. Realizar prueba FIFO");
             System.out.println("0. Salir");
             System.out.print("Selecciona una opcion: ");
 
@@ -80,34 +78,6 @@ public class PracticaCola {
 
                         // Obtiene la cantidad de elementos
                         System.out.println("Tamanio: "+cola.getTamanio());
-                        break;
-
-                    case 7:
-
-                        // Crea una cola para la prueba FIFO
-                        Cola prueba = new Cola();
-
-                        // Inserta los datos de prueba
-                        prueba.encolar(45);
-                        prueba.encolar(12);
-                        prueba.encolar(78);
-                        prueba.encolar(23);
-
-                        System.out.println("Elementos insertados:");
-                        System.out.println(prueba.toString());
-
-                        System.out.println("Frente: "+prueba.consultarFrente());
-                        System.out.println("Tamanio: "+prueba.getTamanio());
-
-                        System.out.println("Orden de salida:");
-
-                        // Elimina los datos en orden de entrada
-                        while(!prueba.estaVacia()){
-                            System.out.println(prueba.desencolar());
-                        }
-
-                        System.out.println("Cola vacia: "+prueba.estaVacia());
-                        System.out.println("Tamanio final: "+prueba.getTamanio());
                         break;
 
                     case 0:
