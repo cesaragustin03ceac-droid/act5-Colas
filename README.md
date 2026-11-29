@@ -10,5 +10,10 @@ Pruba de Tamaño de la cola, desencolar un dato y mostrar la cola
 
 
 
+
+
+
+
+
 Realizar la pruba de FIFO
 <img width="397" height="400" alt="image" src="https://github.com/user-attachments/assets/8cbad0ad-6e13-4819-a185-35b753e12563" />
