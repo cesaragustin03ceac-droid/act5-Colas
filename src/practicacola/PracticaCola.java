@@ -18,15 +18,17 @@ public class PracticaCola {
         int opcion;
         int dato;
 
+        // Repite el menu hasta seleccionar salir
         do{
 
-            System.out.println("\n       COLA FIFO");
+            System.out.println("\n       COLAS (QUEUES)");
             System.out.println("1. Encolar");
             System.out.println("2. Desencolar");
             System.out.println("3. Consultar frente");
             System.out.println("4. Mostrar cola");
             System.out.println("5. Verificar si esta vacia");
             System.out.println("6. Obtener tamanio");
+            System.out.println("7. Mostrar orden FIFO");
             System.out.println("0. Salir");
             System.out.print("Selecciona una opcion: ");
 
@@ -78,6 +80,18 @@ public class PracticaCola {
 
                         // Obtiene la cantidad de elementos
                         System.out.println("Tamanio: "+cola.getTamanio());
+                        break;
+
+                    case 7:
+
+                        // Muestra el orden de salida FIFO
+                        if(cola.estaVacia()){
+                            System.out.println("La cola esta vacia");
+                        }else{
+                            System.out.println("Orden FIFO:");
+                            System.out.println(cola.toString());
+                            System.out.println("Primero en salir: "+cola.consultarFrente());
+                        }
                         break;
 
                     case 0:
