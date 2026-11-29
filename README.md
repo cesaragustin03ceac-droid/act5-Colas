@@ -1,15 +1,17 @@
-Pruba de Verrificar si esta vacia y encolar un dato
+# Colas (Queues)
 
-<img width="462" height="560" alt="image" src="https://github.com/user-attachments/assets/a9ffc7e2-ea07-4386-963a-c24b38415d1e" />
+## 1. Verificar si la cola está vacía y encolar un dato
 
+<img width="421" alt="Prueba 1" src="https://github.com/user-attachments/assets/a58ff742-03ac-4805-967f-a5dc66f1cd17" />
 
+---
 
-Pruba de Tamaño de la cola, desencolar un dato y mostrar la cola
+## 2. Mostrar la cola y desencolar un valor
 
-<img width="451" height="775" alt="image" src="https://github.com/user-attachments/assets/8aae7a57-bb2c-4fda-97d2-e488f2a652cf" />
+<img width="542" alt="Prueba 2" src="https://github.com/user-attachments/assets/94e74ed4-278c-4683-b3bd-a3413e36fe2a" />
 
+---
 
-Realizar la pruba de FIFO
-<img width="397" height="400" alt="image" src="https://github.com/user-attachments/assets/8cbad0ad-6e13-4819-a185-35b753e12563" />
+## 3. Obtener el tamaño de la cola
 
-
+<img width="452" alt="Prueba 3" src="https://github.com/user-attachments/assets/6d9f2e54-6436-4330-b385-da8be984a9ea" />
